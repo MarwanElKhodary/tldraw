@@ -10,7 +10,7 @@ export default function ArrowLabelsExample() {
 }
 
 function setupArrows(editor: ReturnType<typeof useEditor>) {
-	// [1] Create arrows with labels at different positions
+	// [1]
 	editor.createShapes([
 		{
 			id: createShapeId(),
@@ -21,7 +21,7 @@ function setupArrows(editor: ReturnType<typeof useEditor>) {
 				start: { x: 0, y: 0 },
 				end: { x: 250, y: 0 },
 				richText: toRichText('Start position'),
-				labelPosition: 0, // Label at the start (0)
+				labelPosition: 0,
 				labelColor: 'blue',
 			},
 		},
@@ -34,7 +34,7 @@ function setupArrows(editor: ReturnType<typeof useEditor>) {
 				start: { x: 0, y: 0 },
 				end: { x: 250, y: 0 },
 				richText: toRichText('Middle position'),
-				labelPosition: 0.5, // Label in the middle (0.5)
+				labelPosition: 0.5,
 				labelColor: 'green',
 			},
 		},
@@ -47,13 +47,13 @@ function setupArrows(editor: ReturnType<typeof useEditor>) {
 				start: { x: 0, y: 0 },
 				end: { x: 250, y: 0 },
 				richText: toRichText('End position'),
-				labelPosition: 1, // Label at the end (1)
+				labelPosition: 1,
 				labelColor: 'red',
 			},
 		},
 	])
 
-	// [2] Create arrows with different font styles
+	// [2]
 	editor.createShapes([
 		{
 			id: createShapeId(),
@@ -113,7 +113,7 @@ function setupArrows(editor: ReturnType<typeof useEditor>) {
 		},
 	])
 
-	// [3] Create a curved arrow with a label
+	// [3]
 	editor.createShape({
 		id: createShapeId(),
 		type: 'arrow',
@@ -122,14 +122,14 @@ function setupArrows(editor: ReturnType<typeof useEditor>) {
 		props: {
 			start: { x: 0, y: 0 },
 			end: { x: 400, y: 0 },
-			bend: 50, // Add curvature to the arrow
+			bend: 50,
 			richText: toRichText('Curved arrow label'),
 			labelPosition: 0.5,
 			labelColor: 'light-red',
 		},
 	})
 
-	// [4] Create arrows with different label colors independent of arrow color
+	// [4]
 	editor.createShapes([
 		{
 			id: createShapeId(),
@@ -139,10 +139,10 @@ function setupArrows(editor: ReturnType<typeof useEditor>) {
 			props: {
 				start: { x: 0, y: 0 },
 				end: { x: 150, y: 100 },
-				color: 'black', // Arrow is black
+				color: 'black',
 				richText: toRichText('Red label'),
 				labelPosition: 0.5,
-				labelColor: 'red', // Label is red
+				labelColor: 'red',
 			},
 		},
 		{
@@ -153,16 +153,15 @@ function setupArrows(editor: ReturnType<typeof useEditor>) {
 			props: {
 				start: { x: 0, y: 0 },
 				end: { x: 150, y: 100 },
-				color: 'blue', // Arrow is blue
+				color: 'blue',
 				richText: toRichText('Orange label'),
 				labelPosition: 0.5,
-				labelColor: 'orange', // Label is orange
+				labelColor: 'orange',
 			},
 		},
 	])
 
-	// [5] Zoom to fit all arrows
-	editor.zoomToFit({ animation: { duration: 300 } })
+	// [5]
 }
 
 // [1] The labelPosition property controls where the label appears along the arrow:
@@ -179,6 +178,3 @@ function setupArrows(editor: ReturnType<typeof useEditor>) {
 
 // [4] The labelColor property can be set independently from the arrow's color property,
 //     allowing you to create visual distinctions between the arrow and its label
-
-// [5] The toRichText() helper function converts plain text into the TLRichText format
-//     required by the arrow's richText property
