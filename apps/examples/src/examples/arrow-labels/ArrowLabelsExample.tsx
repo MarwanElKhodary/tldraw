@@ -160,8 +160,6 @@ function setupArrows(editor: ReturnType<typeof useEditor>) {
 			},
 		},
 	])
-
-	// [5]
 }
 
 // [1] The labelPosition property controls where the label appears along the arrow:
